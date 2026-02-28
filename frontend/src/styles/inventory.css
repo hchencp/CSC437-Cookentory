@@ -1,0 +1,335 @@
+/* =========================
+   INVENTORY / PANTRY THEME
+   (High Contrast Fix)
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* 1. BODY & VARIABLES */
+body.pantry-mode {
+  /* LIGHT MODE (Default) */
+  --ink: #1d120d; /* Dark Chocolate Text */
+  --paper: #f4e6c6; /* Light Parchment Background */
+  --paper2: #e6d3aa; /* Slightly Darker Parchment */
+  --slot-bg: #fff5dd; /* Light slot background */
+  --input-bg: rgba(255, 255, 255, 0.6);
+  --border-color: #1d120d;
+
+  margin: 0;
+  min-height: 100vh;
+  image-rendering: pixelated;
+  color: var(--ink);
+  font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  /* Sunny/Warm Background for Light Mode */
+  background:
+    radial-gradient(
+      circle at 50% 10%,
+      rgba(255, 204, 102, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #e6d3aa, #cbb692);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+/* 2. DARK MODE OVERRIDES */
+body.pantry-mode.dark-theme {
+  /* DARK MODE COLORS */
+  --ink: #d7b15a; /* Bright Gold Text */
+  --paper: #2d1a10; /* Dark Wood Panel */
+  --paper2: #1f120e; /* Darker Wood */
+  --slot-bg: #140c0a; /* Very Dark Slot Background */
+  --input-bg: rgba(0, 0, 0, 0.6); /* Dark Input Background */
+  --border-color: #8a6a26; /* Bronze/Gold Border */
+
+  /* Night/Dark Background */
+  background: linear-gradient(180deg, #141112, #0a0808);
+}
+
+/* Reusable Shapes */
+.px-border {
+  border: 4px solid var(--border-color);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.px-cut {
+  clip-path: polygon(
+    0% 8px,
+    8px 8px,
+    8px 0%,
+    calc(100% - 8px) 0%,
+    calc(100% - 8px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 8px),
+    0% calc(100% - 8px)
+  );
+}
+
+/* Layout */
+.pantry-page-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 22px 16px 70px;
+}
+
+.page-title {
+  color: var(--ink); /* Uses variable now */
+  text-align: center;
+  margin: 20px 0 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  font-size: clamp(20px, 3vw, 30px);
+}
+
+/* Dark mode specific title color adjustment */
+body.pantry-mode.dark-theme .page-title {
+  color: #f4e6c6; /* Light text on dark background */
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 16px;
+}
+
+/* Panels */
+.panel {
+  background: linear-gradient(180deg, var(--paper), var(--paper2));
+  padding: 14px;
+  color: var(--ink);
+  transition: background 0.3s ease;
+}
+
+.panel h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--border-color); /* Separator line */
+  padding-bottom: 8px;
+}
+
+.subtext {
+  font-size: 12px;
+  opacity: 0.85;
+  margin: 0 0 15px;
+}
+
+/* Forms */
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  display: block;
+  margin: 0 0 6px;
+}
+
+/* INPUTS - The main fix for readability */
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 4px solid var(--border-color);
+  background: var(--input-bg); /* Changes based on mode */
+  color: var(--ink); /* Changes based on mode */
+  font: inherit;
+  outline: none;
+  font-weight: bold;
+}
+
+input::placeholder {
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 4px rgba(215, 177, 90, 0.45);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: 4px solid var(--border-color);
+  background: #d7b15a; /* Always gold button */
+  color: #1b120d; /* Always dark text on button */
+  font: inherit;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+.btn:hover {
+  filter: brightness(1.1);
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Inventory Grid */
+.inv-shell {
+  background: linear-gradient(
+    180deg,
+    #4b2e1a,
+    #2d1a10
+  ); /* Always dark leather/wood */
+  padding: 14px;
+}
+
+.inv-topbar {
+  display: flex;
+  justify-content: space-between;
+  color: #f4e6c6; /* Always light */
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.coins {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+  gap: 10px;
+}
+
+/* SLOTS - The other main fix */
+.slot {
+  background: var(--slot-bg); /* Changes: Beige in light, Dark in dark */
+  padding: 10px;
+  border: 4px solid var(--border-color);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--ink); /* Text color follows theme */
+}
+
+.icon-wrap {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border-color);
+  background: rgba(128, 128, 128, 0.2);
+  display: grid;
+  place-items: center;
+}
+.category-icon {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0;
+}
+.qty {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 4px 0 0;
+}
+
+.del {
+  margin-left: auto;
+  border: 4px solid var(--border-color);
+  background: #c9493f; /* Red */
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 10px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+.del:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Cat */
+.pet {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+.chef-cat {
+  width: 96px;
+  height: 96px;
+  position: relative;
+}
+.chef-cat img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  mix-blend-mode: normal; /* Removed multiply to keep colors bright */
+}
+.chef-cat .f1 {
+  animation: swap1 0.6s steps(1) infinite;
+}
+.chef-cat .f2 {
+  animation: swap2 0.6s steps(1) infinite;
+}
+@keyframes swap1 {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes swap2 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .inv-grid {
+    grid-template-columns: 1fr;
+  }
+}

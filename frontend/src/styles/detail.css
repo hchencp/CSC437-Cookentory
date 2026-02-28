@@ -1,0 +1,281 @@
+/* =========================
+   RECIPE DETAIL STYLES
+   ========================= */
+
+/* 1. BODY: Handles Background & Variables Only */
+body.book-mode {
+  --ink: #24160f;
+  --ink2: #3a2418;
+
+  --paper: #f4e6c6;
+  --paper2: #e7d3aa;
+
+  --gold: #d7b15a;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --px: 4px;
+
+  --good: #2f6b3a;
+  --bad: #9a2e2e;
+
+  /* Page Setup */
+  margin: 0;
+  min-height: 100vh;
+
+  /* Background Image */
+  background: #0f0b0a url("/images/recipebook.png") no-repeat center top;
+  background-size: min(1500px, 100vw) auto;
+
+  /* Smooth transition for dark mode */
+  transition: color 0.3s ease;
+}
+
+/* Dark Mode Overrides (Night Logic) */
+body.book-mode.dark-theme {
+  --ink: #d7b15a; /* Text becomes golden */
+  --ink2: #c0a060;
+  --paper: #2a1b15; /* Page becomes dark wood */
+  --paper2: #1f120e;
+
+  /* Dim the background image */
+  box-shadow: inset 0 0 0 100vh rgba(0, 0, 0, 0.65);
+}
+
+/* Background Overlay (Shadows) */
+body.book-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      900px 520px at 50% 18%,
+      rgba(0, 0, 0, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35));
+  z-index: 0;
+}
+
+/* =========================
+   PAGE CONTENT
+   ========================= */
+
+/* 2. MAIN WRAPPER: Handles Typography (So Navbar isn't affected) */
+.book-frame {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  /* Adjusted padding to sit nicely on the open book image */
+  padding: 96px 18px 70px;
+
+  /* Typography moved here */
+  color: var(--ink);
+  font-family:
+    "Georgia", "Garamond", "Palatino Linotype", "Book Antiqua", serif;
+}
+
+/* Parchment page container */
+.page {
+  background: linear-gradient(180deg, var(--paper), var(--paper2));
+  border: var(--px) solid var(--ink);
+  box-shadow: 0 var(--px) 0 rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 18px;
+  position: relative;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* HEADER AREA */
+.recipe-head {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 14px;
+  align-items: start;
+}
+
+.recipe-title {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  letter-spacing: 0.3px;
+  color: var(--ink);
+}
+
+.recipe-tags {
+  margin: 0;
+  color: var(--ink2);
+  opacity: 0.95;
+  font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.thumb {
+  border: var(--px) solid rgba(36, 22, 15, 0.55);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 var(--px) 0 rgba(0, 0, 0, 0.12);
+  padding: 8px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+}
+
+/* DIVIDER RULE */
+.rule {
+  height: 10px;
+  margin: 14px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(36, 22, 15, 0.55) 0 7px,
+    transparent 7px 14px
+  );
+  clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
+  opacity: 0.9;
+}
+
+.rule.faint {
+  opacity: 0.6;
+}
+
+/* SECTIONS */
+.section h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--ink2);
+  opacity: 0.9;
+  font-size: 13px;
+}
+
+/* INGREDIENTS LIST */
+.ing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ing-item {
+  padding: 10px 10px;
+  border: var(--px) solid rgba(36, 22, 15, 0.55);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(0, 0, 0, 0.05)
+  );
+  border-radius: 10px;
+  box-shadow: 0 var(--px) 0 rgba(0, 0, 0, 0.12);
+  font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--ink); /* Ensure text is readable */
+}
+
+/* Status Colors */
+.ing-item.have {
+  border-color: rgba(47, 107, 58, 0.65);
+  color: var(--good); /* Green text for "have" */
+}
+.ing-item.missing {
+  border-color: rgba(154, 46, 46, 0.65);
+  color: var(--bad); /* Red text for "missing" */
+}
+
+/* Force specific colors in Dark Mode for readability */
+body.book-mode.dark-theme .ing-item.have {
+  color: #6fc982; /* Lighter green */
+}
+body.book-mode.dark-theme .ing-item.missing {
+  color: #ff6b6b; /* Lighter red */
+}
+
+.mini {
+  opacity: 0.85;
+  font-size: 12px;
+  color: var(--ink2);
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.ink-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #10355f;
+  font-weight: 700;
+  padding: 10px 12px;
+  border: var(--px) solid rgba(36, 22, 15, 0.7);
+  background: linear-gradient(
+    180deg,
+    rgba(215, 177, 90, 0.25),
+    rgba(0, 0, 0, 0.06)
+  );
+  box-shadow: 0 var(--px) 0 rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.ink-btn:hover {
+  filter: brightness(1.06);
+}
+.ink-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.ink-btn.ghost {
+  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+/* INSTRUCTIONS */
+.steps {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 14px;
+  padding: 10px;
+  border: var(--px) dashed rgba(36, 22, 15, 0.55);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .recipe-head {
+    grid-template-columns: 1fr;
+  }
+  .thumb img {
+    height: 180px;
+  }
+  .book-frame {
+    padding-top: 106px;
+  }
+}
