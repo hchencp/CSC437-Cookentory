@@ -1,8 +1,3 @@
-/* =========================
-   RECIPE DETAIL STYLES
-   ========================= */
-
-/* 1. BODY: Handles Background & Variables Only */
 body.book-mode {
   --ink: #24160f;
   --ink2: #3a2418;

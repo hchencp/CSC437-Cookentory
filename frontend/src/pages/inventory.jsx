@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../styles/inventory.css";
 
 // Import Assets
@@ -10,8 +11,8 @@ import oilIcon from "../assets/images/oil.png";
 import chefCat1 from "../assets/images/chef_cat_1.png";
 import chefCat2 from "../assets/images/chef_cat_2.png";
 
-// 1. RECEIVE PROPS HERE (items, onAdd, onDelete)
-const Inventory = ({ items, onAdd, onDelete }) => {
+// ACCEPT THE NEW PROPS HERE:
+const Inventory = ({ items, onAdd, onDelete, isLoading, error }) => {
   // Theme Setup
   useEffect(() => {
     document.body.classList.add("pantry-mode");
@@ -20,12 +21,10 @@ const Inventory = ({ items, onAdd, onDelete }) => {
     };
   }, []);
 
-  // 2. FORM STATE (Local state only handles what is being typed)
-  const [itemName, setItemName] = useState("");
-  const [itemQty, setItemQty] = useState("");
-  const [category, setCategory] = useState("protein");
+  const [itemName, setItemName] = React.useState("");
+  const [itemQty, setItemQty] = React.useState("");
+  const [category, setCategory] = React.useState("protein");
 
-  // Helper map
   const iconMap = {
     protein: proteinIcon,
     vegetable: vegIcon,
@@ -34,31 +33,83 @@ const Inventory = ({ items, onAdd, onDelete }) => {
     oil: oilIcon,
   };
 
-  // 3. HANDLE ADD ITEM
   const handleAddItem = (e) => {
     e.preventDefault();
-
     if (!itemName.trim()) {
       alert("Please enter an item name");
       return;
     }
 
     const newItem = {
-      id: Date.now(),
       name: itemName,
-      qty: itemQty || "1",
+      quantity: Number(itemQty) || 1,
+      unit: "pcs",
       category: category,
-      icon: iconMap[category],
     };
 
-    // Call the PARENT function passed via props
     onAdd(newItem);
 
-    // Reset Form
     setItemName("");
     setItemQty("");
     setCategory("protein");
   };
+
+  // --- NEW LOADING & ERROR SCREENS ---
+  if (isLoading) {
+    return (
+      <div
+        className="pantry-page-container"
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "80vh",
+        }}
+      >
+        <div style={{ textAlign: "center", color: "#f4e6c6" }}>
+          <h2 style={{ fontFamily: "Cinzel" }}>Unlocking the Pantry...</h2>
+          <p style={{ fontStyle: "italic", opacity: 0.7 }}>
+            Taking inventory of your provisions.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div
+        className="pantry-page-container"
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "80vh",
+        }}
+      >
+        <div
+          style={{
+            textAlign: "center",
+            background: "rgba(139, 0, 0, 0.8)",
+            padding: "30px",
+            borderRadius: "10px",
+            border: "2px solid #ff4444",
+            color: "white",
+          }}
+        >
+          <h2 style={{ fontFamily: "Cinzel" }}>The Pantry is Locked</h2>
+          <p style={{ fontWeight: "bold" }}>{error}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="btn px-cut"
+            style={{ marginTop: "20px" }}
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pantry-page-container">
@@ -78,7 +129,6 @@ const Inventory = ({ items, onAdd, onDelete }) => {
           </p>
 
           <form onSubmit={handleAddItem}>
-            {/* ROW 1: Name and Qty (Fixed Grid Layout) */}
             <div className="form-row">
               <div className="input-group">
                 <label htmlFor="itemName">Item Name</label>
@@ -88,13 +138,14 @@ const Inventory = ({ items, onAdd, onDelete }) => {
                   placeholder="e.g. Eggs"
                   value={itemName}
                   onChange={(e) => setItemName(e.target.value)}
+                  required
                 />
               </div>
 
               <div className="input-group">
                 <label htmlFor="itemQty">Qty</label>
                 <input
-                  type="text"
+                  type="number"
                   id="itemQty"
                   placeholder="12"
                   value={itemQty}
@@ -103,7 +154,6 @@ const Inventory = ({ items, onAdd, onDelete }) => {
               </div>
             </div>
 
-            {/* ROW 2: Category and Button */}
             <div className="form-row-2">
               <div>
                 <label htmlFor="itemCategory">Category</label>
@@ -129,11 +179,10 @@ const Inventory = ({ items, onAdd, onDelete }) => {
             </div>
           </form>
 
-          {/* Animated Chef Cat */}
           <div className="pet" aria-hidden="true">
             <div className="chef-cat">
-              <img className="frame f1" src={chefCat1} alt="Chef Cat Frame 1" />
-              <img className="frame f2" src={chefCat2} alt="Chef Cat Frame 2" />
+              <img className="frame f1" src={chefCat1} alt="Chef Cat 1" />
+              <img className="frame f2" src={chefCat2} alt="Chef Cat 2" />
             </div>
           </div>
         </section>
@@ -158,24 +207,24 @@ const Inventory = ({ items, onAdd, onDelete }) => {
                 Your pantry is empty.
               </div>
             ) : (
-              // 4. MAP THROUGH PROPS.ITEMS
               items.map((item) => (
-                <div key={item.id} className="slot px-cut">
+                <div key={item._id} className="slot px-cut">
                   <div className="icon-wrap px-cut" aria-hidden="true">
                     <img
-                      src={item.icon}
+                      src={iconMap[item.category] || proteinIcon}
                       alt={item.category}
                       className="category-icon"
                     />
                   </div>
                   <div>
-                    <p className="name">{item.name}</p>
-                    <p className="qty">Qty: {item.qty}</p>
+                    <Link to={`/detail/${item._id}`} className="item-link">
+                      <p className="name">{item.name}</p>
+                    </Link>
+                    <p className="qty">Qty: {item.quantity}</p>
                   </div>
-                  {/* 5. CALL ON DELETE PROP */}
                   <button
                     className="del px-cut"
-                    onClick={() => onDelete(item.id)}
+                    onClick={() => onDelete(item._id)}
                     aria-label="Drop Item"
                   >
                     Drop

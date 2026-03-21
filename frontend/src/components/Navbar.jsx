@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 import "./Navbar.css";
 
-const Navbar = ({ isDarkMode, toggleDarkMode }) => {
+const Navbar = ({ isDarkMode, toggleDarkMode, isLoggedIn, onLogout }) => {
   return (
     <nav className="book-nav">
       <div className="nav-inner">
@@ -30,6 +30,17 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
             <Link to="/library" className="nav-link">
               Library
             </Link>
+
+            {/* --- NEW: LOGIN / LOGOUT TOGGLE --- */}
+            {isLoggedIn ? (
+              <button onClick={onLogout} className="nav-link auth-btn">
+                Logout
+              </button>
+            ) : (
+              <Link to="/login" className="nav-link auth-btn">
+                Login
+              </Link>
+            )}
           </div>
 
           {/* DARK MODE TOGGLE */}

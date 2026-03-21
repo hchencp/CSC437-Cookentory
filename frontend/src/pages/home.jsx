@@ -5,17 +5,13 @@ import "../styles/home.css";
 const Home = () => {
   // This logic runs every time the Home page mounts (loads)
   useEffect(() => {
-    // 1. Add the specific class to the body tag
     document.body.classList.add("tavern-mode");
-
-    // 2. Cleanup: Remove it when we leave this page
     return () => {
       document.body.classList.remove("tavern-mode");
     };
   }, []);
 
   return (
-    // Remove the "tavern-page" class from here, we are using body now
     <main className="main">
       <section className="hero">
         <h1>Where would you like to go?</h1>
